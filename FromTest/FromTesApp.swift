@@ -12,6 +12,7 @@ struct FromTestApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(CustomerTable())
         }
     }
 }

@@ -8,14 +8,24 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var router = NavigationRouter()
+    
+    
+    @State
+    private var refreshToken = UUID()
+
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack(path: $router.path) {
+            CustomerGridView()
+                .navigationTitle("Customers")
+                .navigationDestination(for: Customer.self) { customer in
+                    CustomerDetailView(customer: customer)
+                }
+                .id(refreshToken)
+               
         }
-        .padding()
+        .environment(router)
     }
 }
 
